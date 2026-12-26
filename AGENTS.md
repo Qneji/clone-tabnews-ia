@@ -33,3 +33,9 @@ npm run start   # Inicia o servidor de produção
 - O ambiente tem o **Google Chrome** instalado e o MCP **chrome-devtools** configurado no OpenCode em escopo de usuário (`~/.config/opencode/opencode.json`), usando `cmd /c npx -y chrome-devtools-mcp@latest` no Windows.
 - Use as ferramentas do namespace `chrome-devtools` para abrir páginas, capturar screenshots, inspecionar console/rede e gravar traces de performance (LCP, CLS, TTFB) como um visitante veria.
 - Para medir performance de forma representativa, rode o build de produção (`npm run build` e `npm run start`) e faça o trace com cache frio; se necessário, emule rede/CPU mais lentas para aproximar condições reais de acesso.
+
+## Skills do projeto
+
+As skills instaladas no projeto ficam em `.agents/skills/` e são registradas em `skills-lock.json`.
+
+- **`vercel-react-best-practices`** — guia de performance para React/Next.js da Vercel Engineering, com 70 regras em 8 categorias (eliminação de waterfalls, bundle, renderização no servidor, data fetching, re-renders, renderização, JavaScript e padrões avançados). Fonte: `vercel-labs/agent-skills`. Consulte `.agents/skills/vercel-react-best-practices/SKILL.md` e as regras em `rules/` ao escrever, revisar ou refatorar componentes, páginas, data fetching ou bundle da aplicação.

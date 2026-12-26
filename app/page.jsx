@@ -1,20 +1,29 @@
 import Confetti from "./confetti";
 
-export const dynamic = "force-dynamic";
+const REVALIDATE_SECONDS = 300;
+const TOTAL_CONTENTS_URL =
+  "https://www.tabnews.com.br/api/v1/contents?page=1&per_page=1&strategy=new";
+
+export const revalidate = 300;
 
 async function getTotalContents() {
   try {
-    const response = await fetch(
-      "https://www.tabnews.com.br/api/v1/contents?page=1&per_page=1&strategy=new",
-      { cache: "no-store" },
-    );
+    const response = await fetch(TOTAL_CONTENTS_URL, {
+      next: { revalidate: REVALIDATE_SECONDS },
+      signal: AbortSignal.timeout(5000),
+    });
 
     if (!response.ok) {
       return null;
     }
 
-    const total = response.headers.get("x-pagination-total-rows");
-    return total ? Number(total) : null;
+    const totalHeader = response.headers.get("x-pagination-total-rows");
+    if (!totalHeader) {
+      return null;
+    }
+
+    const total = Number(totalHeader);
+    return Number.isFinite(total) ? total : null;
   } catch {
     return null;
   }

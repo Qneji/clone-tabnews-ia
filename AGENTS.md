@@ -11,7 +11,7 @@ Guia para agentes de IA que trabalharem neste repositório.
 ## Stack
 
 - **Next.js** com App Router (código da aplicação em `app/`)
-- **React** com **TypeScript** (componentes em TSX)
+- **React** com **JavaScript** (componentes em JSX)
 - Sem framework de estilos — CSS global puro em `app/globals.css`
 
 ## Comandos
@@ -24,6 +24,12 @@ npm run start   # Inicia o servidor de produção
 
 ## Convenções para agentes
 
-- Siga a estrutura e o estilo do código existente (App Router em `app/`, componentes em TSX).
+- Siga a estrutura e o estilo do código existente (App Router em `app/`, componentes em JSX).
 - Mantenha textos de interface, metadata e documentação em português.
 - Ao introduzir dependências ou padrões relevantes para futuros agentes, atualize este arquivo.
+
+## Navegador e performance (Chrome DevTools MCP)
+
+- O ambiente tem o **Google Chrome** instalado e o MCP **chrome-devtools** configurado no OpenCode em escopo de usuário (`~/.config/opencode/opencode.json`), usando `cmd /c npx -y chrome-devtools-mcp@latest` no Windows.
+- Use as ferramentas do namespace `chrome-devtools` para abrir páginas, capturar screenshots, inspecionar console/rede e gravar traces de performance (LCP, CLS, TTFB) como um visitante veria.
+- Para medir performance de forma representativa, rode o build de produção (`npm run build` e `npm run start`) e faça o trace com cache frio; se necessário, emule rede/CPU mais lentas para aproximar condições reais de acesso.

@@ -51,7 +51,11 @@ export default async function Home() {
           "Não foi possível carregar o total de conteúdos publicados no TabNews"
         )}
       </p>
-      <a href="https://www.tabnews.com.br" target="_blank" rel="noopener noreferrer">
+      <a
+        href="https://www.tabnews.com.br"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         Visitar o site oficial do TabNews
       </a>
     </main>

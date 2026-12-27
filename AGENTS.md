@@ -20,7 +20,15 @@ Guia para agentes de IA que trabalharem neste repositório.
 npm run dev     # Inicia o servidor de desenvolvimento
 npm run build   # Build de produção
 npm run start   # Inicia o servidor de produção
+npm run lint    # Roda o ESLint (eslint .)
+npm run format  # Formata os arquivos com Prettier
 ```
+
+## ESLint e Prettier
+
+- ESLint 9 (flat config) em `eslint.config.mjs`, usando `eslint-config-next/core-web-vitals` + `eslint-config-prettier/flat` (evita conflito entre regras de lint e formatação).
+- O `next lint` foi removido no Next.js 16; o lint é executado via CLI do ESLint (`npx eslint .` ou `npm run lint`).
+- Prettier configurado em `.prettierrc.json` (aspas duplas, ponto e vírgula, vírgula final, largura 80) e `.prettierignore`.
 
 ## Convenções para agentes
 

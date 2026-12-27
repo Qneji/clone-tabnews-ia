@@ -1,0 +1,4 @@
+{
+  "*.{js,jsx,mjs,cjs}": ["eslint", "prettier --check"],
+  "!(*.{js,jsx,mjs,cjs})": "prettier --check --ignore-unknown"
+}

@@ -30,6 +30,12 @@ npm run format  # Formata os arquivos com Prettier
 - O `next lint` foi removido no Next.js 16; o lint é executado via CLI do ESLint (`npx eslint .` ou `npm run lint`).
 - Prettier configurado em `.prettierrc.json` (aspas duplas, ponto e vírgula, vírgula final, largura 80) e `.prettierignore`.
 
+## Git hooks (Husky + lint-staged)
+
+- Husky 9 configurado via `prepare: "husky"`; o hook `.husky/pre-commit` executa `npx lint-staged`.
+- `.lintstagedrc.json` roda `eslint` e `prettier --check` nos arquivos JS/JSX/MJS/CJS e `prettier --check --ignore-unknown` nos demais arquivos staged (modo verificação, sem auto-corrigir).
+- Hooks são instalados automaticamente no `npm install` (script `prepare`).
+
 ## Convenções para agentes
 
 - Siga a estrutura e o estilo do código existente (App Router em `app/`, componentes em JSX).

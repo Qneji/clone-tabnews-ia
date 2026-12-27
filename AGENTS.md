@@ -36,6 +36,10 @@ npm run format  # Formata os arquivos com Prettier
 - `.lintstagedrc.json` roda `eslint` e `prettier --check` nos arquivos JS/JSX/MJS/CJS e `prettier --check --ignore-unknown` nos demais arquivos staged (modo verificação, sem auto-corrigir).
 - Hooks são instalados automaticamente no `npm install` (script `prepare`).
 
+## CI (GitHub Actions)
+
+- Workflow `.github/workflows/checks.yml` roda em pull requests: instala dependências com `npm ci` (Node.js `lts/*`) e executa `npm run lint -- --max-warnings=0` e `npm run format:check`.
+
 ## Convenções para agentes
 
 - Siga a estrutura e o estilo do código existente (App Router em `app/`, componentes em JSX).

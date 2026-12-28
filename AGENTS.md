@@ -45,7 +45,7 @@ npm run format  # Formata os arquivos com Prettier
 
 ## CI (GitHub Actions)
 
-- Workflow `.github/workflows/checks.yml` roda em pull requests: instala dependências com `npm ci` (Node.js `lts/*`) e executa `npm run lint -- --max-warnings=0`, `npm run format:check` e `npm test`.
+- Workflow `.github/workflows/checks.yml` roda em pull requests com três jobs/checks separados: `ESLint` (`npm run lint -- --max-warnings=0`), `Prettier` (`npm run format:check`) e `Vitest` (`npm test`). Cada job instala dependências com `npm ci` (Node.js `lts/*`).
 
 ## Convenções para agentes
 

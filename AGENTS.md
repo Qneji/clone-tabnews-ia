@@ -20,6 +20,7 @@ Guia para agentes de IA que trabalharem neste repositório.
 npm run dev     # Inicia o servidor de desenvolvimento
 npm run build   # Build de produção
 npm run start   # Inicia o servidor de produção
+npm test        # Faz o build, sobe o servidor, roda os testes de integração e desliga o servidor
 npm run lint    # Roda o ESLint (eslint .)
 npm run format  # Formata os arquivos com Prettier
 ```
@@ -36,9 +37,15 @@ npm run format  # Formata os arquivos com Prettier
 - `.lintstagedrc.json` roda `eslint` e `prettier --check` nos arquivos JS/JSX/MJS/CJS e `prettier --check --ignore-unknown` nos demais arquivos staged (modo verificação, sem auto-corrigir).
 - Hooks são instalados automaticamente no `npm install` (script `prepare`).
 
+## Testes (Vitest)
+
+- `npm test` executa `next build && vitest run`.
+- `tests/global-setup.mjs` sobe o servidor de produção (`next start` na porta 3000), aguarda responder e o desliga no teardown (inclusive em caso de falha).
+- Os testes ficam em `tests/integration/` e fazem requisições HTTP para `http://localhost:3000`.
+
 ## CI (GitHub Actions)
 
-- Workflow `.github/workflows/checks.yml` roda em pull requests: instala dependências com `npm ci` (Node.js `lts/*`) e executa `npm run lint -- --max-warnings=0` e `npm run format:check`.
+- Workflow `.github/workflows/checks.yml` roda em pull requests: instala dependências com `npm ci` (Node.js `lts/*`) e executa `npm run lint -- --max-warnings=0`, `npm run format:check` e `npm test`.
 
 ## Convenções para agentes
 

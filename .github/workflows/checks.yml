@@ -25,3 +25,6 @@ jobs:
 
       - name: Verificar Prettier
         run: npm run format:check
+
+      - name: Testes
+        run: npm test

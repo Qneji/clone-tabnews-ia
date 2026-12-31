@@ -1,5 +1,8 @@
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
+import { config } from "dotenv";
+
+config({ path: ".env.development", quiet: true });
 
 const require = createRequire(import.meta.url);
 const nextBin = require.resolve("next/dist/bin/next");

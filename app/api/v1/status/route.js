@@ -10,10 +10,7 @@ export async function GET() {
       {
         updated_at: new Date().toISOString(),
         dependencies: {
-          database: {
-            ...database,
-            version: "PostgreSQL 0.0.0",
-          },
+          database,
         },
       },
       {
